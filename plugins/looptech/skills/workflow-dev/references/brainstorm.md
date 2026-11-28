@@ -104,19 +104,21 @@ Regras:
 
 ## UI/UX — modelos de decisão obrigatórios
 
-Se a feature toca interface (tela, fluxo, formulário, tabela, PWA, admin):
+Se a feature toca interface (tela, fluxo, formulário, tabela, PWA, admin, app nativo):
 
 1. Resolva o eixo de UX pelo Profile (`ux_default` / `ux_overrides`).
-2. Despache o expert de UX (`expert-frontend-pwa` e/ou
-   `expert-frontend-web`) **em paralelo** com o `plan` do 2b, só para
-   produzir modelos de decisão — **sem escrever código de produto**.
+2. Despache o expert de UX (`expert-frontend-pwa`, `expert-frontend-web`
+   e/ou `expert-frontend-native`) **em paralelo** com o `plan` do 2b, só
+   para produzir modelos de decisão — **sem escrever código de produto**.
 3. Cole no 2b um `decisions[]` por pergunta de interação. Cada modelo
-   cobre: layout, densidade, caminho sem hover, alvo de toque **ou**
-   teclado, estado vazio/erro/loading, e acessibilidade.
-4. Cruzou mobile-first e web-first → os dois experts, fronteira explícita.
+   cobre: layout, densidade, caminho sem hover (web) ou alternativa a
+   gesto (nativo), alvo de toque **ou** teclado, estado
+   vazio/erro/loading, e acessibilidade.
+4. Cruzou eixos (mobile-first, web-first, nativo) → os experts de cada
+   um, fronteira explícita.
 
-O expert de engenharia (React/Vue) **não** substitui este passo. UX decide
-interação; engenharia decide componente/tipo/teste.
+O expert de engenharia (React/Vue/React Native) **não** substitui este
+passo. UX decide interação; engenharia decide componente/tipo/teste.
 
 ## Aceite
 

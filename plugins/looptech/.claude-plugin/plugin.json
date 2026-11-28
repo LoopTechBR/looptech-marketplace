@@ -1,7 +1,7 @@
 {
   "name": "looptech",
-  "description": "Agnostic dev workflow orchestrator + named expert agents (go/python/react/vue/pwa/web/database/security) + guided init.",
-  "version": "0.8.0",
+  "description": "Agnostic dev workflow orchestrator + named expert agents (go/python/react/vue/react-native/pwa/web/native/database/security) + guided init.",
+  "version": "0.9.0",
   "author": {
     "name": "LoopTech"
   },
@@ -16,6 +16,9 @@
     "database",
     "react",
     "vue",
+    "react-native",
+    "expo",
+    "mobile",
     "go",
     "python",
     "fastapi",
@@ -28,10 +31,12 @@
     "./agents/expert-backend-go.md",
     "./agents/expert-backend-python.md",
     "./agents/expert-database.md",
+    "./agents/expert-frontend-native.md",
     "./agents/expert-frontend-pwa.md",
     "./agents/expert-frontend-react.md",
     "./agents/expert-frontend-vue.md",
     "./agents/expert-frontend-web.md",
+    "./agents/expert-react-native.md",
     "./agents/expert-security.md",
     "./agents/plan.md",
     "./agents/review.md"

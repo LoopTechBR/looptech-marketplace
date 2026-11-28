@@ -43,11 +43,15 @@ eles divergirem, **pare e pergunte** qual é o autoritativo. Se não existir em 
 projeto precisa de um Profile novo.
 
 **REPORTA:** liste os sub-projetos que você detectou por manifesto (ex.: `go.mod` → Go,
-`pyproject.toml`/`requirements.txt` → Python, `package.json` com `react` na dependência →
-React) e a stack inferida para cada um. Para cada sub-projeto de frontend, identifique também
-o eixo de UX (mobile-first vs. web-first) por área do código — ex.: áreas de admin/operador
-tendem a web-first, o resto tende a mobile-first — e proponha `ux_default` + `ux_overrides`
-por glob.
+`pyproject.toml`/`requirements.txt` → Python, `package.json` com `expo` ou `react-native` →
+React Native — cheque antes de React, porque todo app nativo também depende de `react` —,
+`package.json` com `react` → React) e a stack inferida para cada um. Para cada sub-projeto de
+frontend web, identifique também o eixo de UX (mobile-first vs. web-first) por área do código
+— ex.: áreas de admin/operador tendem a web-first, o resto tende a mobile-first — e proponha
+`ux_default` + `ux_overrides` por glob. App nativo recebe `ux_default: expert-frontend-native`.
+Para app nativo, confirme também: gerenciador de pacotes, se `ios/`/`android/` são
+versionados ou gerados por `prebuild` (CNG), se o projeto usa EAS (build/update/workflows) e
+onde ficam os flows Maestro.
 
 **OFERECE:** monte o bloco YAML abaixo com o usuário, confirmando cada campo antes de escrever
 no `CLAUDE.md` **e** no `AGENTS.md` (crie o que faltar) — em especial os comandos de
@@ -62,12 +66,14 @@ subprojects:
     stack: expert-frontend-react                        # ou expert-frontend-vue
     ux_default: expert-frontend-pwa                     # mobile-first; use expert-frontend-web p/ web/admin
     ux_overrides: [ { match: "src/**/admin/**", ux: expert-frontend-web } ]
+  - { path: <dir>/, stack: expert-react-native, ux_default: expert-frontend-native }   # package.json c/ expo ou react-native
 vcs: { base: develop, pr_target: develop, prefixes: [feature, fix, hotfix], hotfix_base: main }
 specs_dir: .specs/<feature>/                            # fallback; o bloco memory: abaixo vence
 commands:
   expert-backend-go:   { test: "<cmd>", integ: "<cmd>", e2e: "<cmd>", lint: "<cmd CI>", build: "<cmd>" }
   expert-frontend-react:{ test: "<cmd>", e2e: "<playwright>", lint: "<cmd>", types: "<cmd>", build: "<cmd>" }
   expert-frontend-vue:  { test: "<cmd>", e2e: "<playwright>", lint: "<cmd>", types: "<cmd>", build: "<cmd>" }
+  expert-react-native:  { test: "<jest>", e2e: "<maestro>", lint: "<cmd>", types: "<cmd>", doctor: "<expo-doctor>", build: "<cmd>" }
 database: { connections: { stage: <nome>, prod: <nome> }, dialect: postgres, discovery: { tables: "\\dt", schema: "\\d <t>", indexes: "\\di <t>" }, migrations_table: schema_migrations }
 memory: { vault: <NomeDoVault>, path: <pasta>/, produtos: [<Produto>], specs_dir: 70-Specs/<feature>/, pii: perguntar }
 agents: { <host>: { reasoning: { model: <id> }, code: { model: <id> }, critique: { model: <id> }, security: { model: <id> } } }
@@ -136,9 +142,10 @@ workflow usa `critique` + `security-review.md`).
 
 Os IDs alimentam o spawn dos **agentes nomeados** do plugin (`plan`,
 `expert-backend-go`, `expert-backend-python`, `expert-frontend-react`,
-`expert-frontend-vue`, `expert-frontend-pwa`, `expert-frontend-web`,
-`expert-database`, `review`, `expert-security`). `code` vale para todos os
-experts de implementação; `security` vale para `expert-security`.
+`expert-frontend-vue`, `expert-react-native`, `expert-frontend-pwa`,
+`expert-frontend-web`, `expert-frontend-native`, `expert-database`, `review`,
+`expert-security`). `code` vale para todos os experts de implementação; `security`
+vale para `expert-security`.
 
 Grave só o host atual:
 
@@ -213,7 +220,9 @@ comando necessárias estão instaladas e na versão esperada.
 
 **DETECTA:** para cada stack do Profile, rode o comando de versão da ferramenta correspondente
 (ex.: `go version` + `gopls version` para Go; `node --version` + `npm --version` para
-Node/React; `python --version` + `uv --version` para Python).
+Node/React; `python --version` + `uv --version` para Python; para React Native/Expo,
+`node --version` + `npx expo --version` + `maestro --version`, `xcodebuild -version` (iOS, só
+macOS), `adb --version` + `java -version` (Android) e `eas --version` se o Profile usa EAS).
 
 **REPORTA:** tabela simples do que está OK e do que falta, por stack.
 

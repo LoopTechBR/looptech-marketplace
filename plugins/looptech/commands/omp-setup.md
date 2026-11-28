@@ -1,6 +1,6 @@
 ---
 name: omp-setup
-description: omp-only. Fixes "Error: No model selected" on looptech agents by writing task.agentModelOverrides for each of the 10 plugin agents, because omp does not resolve model:inherit the way Claude Code/Cursor/Codex do.
+description: omp-only. Fixes "Error: No model selected" on looptech agents by writing task.agentModelOverrides for each of the 12 plugin agents, because omp does not resolve model:inherit the way Claude Code/Cursor/Codex do.
 ---
 
 Run this once per omp installation (or again whenever you change providers/models).
@@ -20,7 +20,7 @@ correct for the other three hosts, and rewriting it risks changing their
 behavior. Instead, omp has its own per-agent override mechanism
 (`task.agentModelOverrides`, a `name -> model` map) that `omp config set` can
 write directly, independent of the frontmatter. This command performs that
-one-time write for the 10 looptech agents.
+one-time write for the 12 looptech agents.
 
 ## Steps
 
@@ -44,8 +44,10 @@ one-time write for the 10 looptech agents.
    | `expert-database` | `code` |
    | `expert-frontend-react` | `code` |
    | `expert-frontend-vue` | `code` |
+   | `expert-react-native` | `code` |
    | `expert-frontend-pwa` | `code` |
    | `expert-frontend-web` | `code` |
+   | `expert-frontend-native` | `code` |
 
 4. Verify with `omp config get task.agentModelOverrides`.
 5. Tell the user to run `/reload-plugins` or restart the omp session before

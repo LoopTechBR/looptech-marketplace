@@ -10,9 +10,9 @@
   "plugins": [
     {
       "name": "looptech",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "source": "./plugins/looptech",
-      "description": "Agnostic dev workflow + backend-go / backend-python / frontend-react / frontend-vue / frontend-pwa / frontend-web / database expert skills, driven by each project's Project Profile."
+      "description": "Agnostic dev workflow + backend-go / backend-python / frontend-react / frontend-vue / react-native / frontend-pwa / frontend-web / frontend-native / database expert skills, driven by each project's Project Profile."
     },
     {
       "name": "memory-graph",
