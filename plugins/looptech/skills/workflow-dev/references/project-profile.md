@@ -27,6 +27,9 @@ subprojects:
   - path: <sub>/
     stack: expert-frontend-react
     ux_default: expert-frontend-web          # produto web-first / dark-first
+  - path: <sub>/
+    stack: expert-react-native               # app nativo iOS/Android (React Native + Expo)
+    ux_default: expert-frontend-native       # UX de app nativo (HIG/Material)
   # fora do workflow (ad hoc): sub-projetos de infraestrutura, scripts, serviços de terceiros
 vcs:       { base: <base>, pr_target: <base>, prefixes: [feature, fix, hotfix], hotfix_base: <main> }
 specs_dir: <destino>/<feature>/    # ver bloco memory: — .specs/ só como fallback
@@ -55,6 +58,13 @@ commands:
     lint:  "<lint do Profile>"
     types: "<typecheck do Profile>"
     build: "<build do Profile>"
+  expert-react-native:
+    test:   "<jest (jest-expo) do Profile>"
+    e2e:    "<maestro do Profile, contra build instalado>"
+    lint:   "<expo lint / eslint do Profile>"
+    types:  "<typecheck do Profile>"
+    doctor: "<expo-doctor + expo install --check do Profile>"
+    build:  "<expo export / prebuild / eas build do Profile>"
 database:
   connections: { stage: <nome-da-conexão-stage>, prod: <nome-da-conexão-prod> }
   dialect: <dialeto>
@@ -110,10 +120,12 @@ Em qualquer um dos três, o nome do documento é **`<Tipo> - <Título da feature
 O Profile é **autoritativo** — resolve stack por `path → stack`. Para um path **ausente** no
 Profile, `workflow-dev` **infere pelo manifesto** do sub-projeto (ex.: presença de um
 manifesto de módulo Go implica `expert-backend-go`; um `pyproject.toml`/`requirements.txt`
-implica `expert-backend-python`; um manifesto de pacote JS com dependência de React implica
-`expert-frontend-react`; com dependência de Vue implica `expert-frontend-vue`) e **avisa
-explicitamente** que a stack foi inferida, não declarada. Isso entrega detecção automática
-sem abrir mão do determinismo — a inferência é sempre visível, nunca silenciosa.
+implica `expert-backend-python`; um manifesto de pacote JS com dependência de `expo` ou
+`react-native` implica `expert-react-native` — checado **antes** de React, porque todo app
+React Native também depende de `react`; com dependência de React (sem `expo`/`react-native`)
+implica `expert-frontend-react`; com dependência de Vue implica `expert-frontend-vue`) e
+**avisa explicitamente** que a stack foi inferida, não declarada. Isso entrega detecção
+automática sem abrir mão do determinismo — a inferência é sempre visível, nunca silenciosa.
 
 ## Resolução de UX (por área, não por sub-projeto)
 
@@ -131,14 +143,17 @@ UX/UI/interação é um **eixo separado** da engenharia. Ao tocar arquivos de um
    operando em duas orientações de UX diferentes dentro da mesma task.
 
 A skill de engenharia despachada é a do Profile (`expert-frontend-react` **ou**
-`expert-frontend-vue`); a de UX (`pwa`/`web`) compõe com qualquer uma das duas.
+`expert-frontend-vue`); a de UX web (`pwa`/`web`) compõe com qualquer uma das duas. App
+nativo é o par `expert-react-native` + `expert-frontend-native` — `pwa`/`web` são
+disciplina de navegador e não se aplicam a ele.
 
 ## O que o Profile precisa resolver, no mínimo
 
 - **Sub-projetos** — todo path relevante do repositório e sua stack.
-- **Stack por path** — engenharia (`expert-backend-*`, `expert-frontend-*`) e, quando
-  aplicável, UX (`ux_default`/`ux_overrides`).
-- **Comandos por stack** — test/integ/e2e/lint/types/build, na forma exata do CI. Frontend `e2e` é Playwright.
+- **Stack por path** — engenharia (`expert-backend-*`, `expert-frontend-*`,
+  `expert-react-native`) e, quando aplicável, UX (`ux_default`/`ux_overrides`).
+- **Comandos por stack** — test/integ/e2e/lint/types/build (e `doctor` no app nativo), na
+  forma exata do CI. Frontend web `e2e` é Playwright; app nativo `e2e` é Maestro.
 - **Convenção de branch/PR** — branch base, alvo de PR, prefixos, base de hotfix.
 - **`specs_dir`** — onde ficam spec/design/tasks, **quando não há bloco `memory:`**.
 - **Bloco `memory`** (se houver) — vault, produtos e política de PII; vence o `specs_dir` e

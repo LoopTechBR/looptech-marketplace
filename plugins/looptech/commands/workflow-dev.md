@@ -1,6 +1,6 @@
 ---
 name: workflow-dev
-description: Start the looptech development workflow — dual brainstorm, /goals, spec+plan, async impl with /plan per task, review, security, unit+e2e/Playwright, PR.
+description: Start the looptech development workflow — dual brainstorm, /goals, spec+plan, async impl with /plan per task, review, security, unit+e2e (Playwright/Maestro), PR.
 ---
 
 Load and follow the skill `workflow-dev` in this plugin (`skills/workflow-dev/SKILL.md`).

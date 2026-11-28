@@ -14,6 +14,8 @@ verde com evidência executada. Esta página é a disciplina; os
 | Backend (feature) | E2E HTTP cobrindo **cada** `/goal` de produto da API | cliente HTTP real da suíte do projeto |
 | Frontend (hook/composable / componente) | Unit + component no comportamento visível | vitest + Testing Library |
 | Frontend (feature) | E2E Playwright cobrindo **cada** `/goal` de produto de UI | [Playwright](https://playwright.dev) |
+| App nativo (hook / componente / tela) | Unit + component no comportamento visível | Jest (`jest-expo`) + React Native Testing Library |
+| App nativo (feature) | E2E Maestro em build instalado cobrindo **cada** `/goal` de produto de UI | [Maestro](https://docs.maestro.dev) |
 | Persistência | Integração + injection (skill `expert-database`) | container real |
 
 “Golden path só” **não** fecha feature. Edge cases ficam no unitário;
@@ -50,14 +52,18 @@ Para cada `/goal` de produto (`kind: produto`):
 
 - Backend: um teste E2E HTTP que exercita o fluxo real (servidor de
   teste + banco de teste). Não mocka o use case por dentro.
-- Frontend: um spec Playwright que percorre o fluxo na UI real
+- Frontend web: um spec Playwright que percorre o fluxo na UI real
   (queries por papel/label, não `data-testid` como padrão).
+- App nativo: um flow Maestro que percorre o fluxo no app instalado
+  (texto/rótulo de acessibilidade, não `testID` como padrão), em iOS e
+  Android quando o app publica nos dois.
 - Feature full-stack: os dois. O `/goal` de UI não se prova com
-  `go test`; o `/goal` de API não se prova só com Playwright.
+  `go test`; o `/goal` de API não se prova só com Playwright/Maestro.
 
-Skip / `xit` / `t.Skip` no caminho do `/goal` = `/goal` vermelho.
+Skip / `xit` / `t.Skip` / passo Maestro `optional: true` no caminho do
+`/goal` = `/goal` vermelho.
 
-## Playwright (frontend)
+## Playwright (frontend web)
 
 Playwright é a ferramenta de E2E de UI deste workflow
 ([documentação](https://playwright.dev)). Comando concreto no Profile
@@ -68,6 +74,20 @@ clique manual.
 
 O `impl` frontend **roda** o spec que ele escreveu. Afirmar que o
 fluxo existe sem a saída do Playwright é review `CHANGES-REQUESTED`.
+
+## Maestro (app nativo)
+
+Maestro é a ferramenta de E2E de app nativo deste workflow
+([documentação](https://docs.maestro.dev)) — opera pela camada de
+acessibilidade, roda local e em CI (inclusive EAS Workflows). Comando
+concreto no Profile (`commands.expert-react-native.e2e`). Não abra
+Detox/Appium em feature nova. Projeto sem Maestro: a task que introduz
+o primeiro fluxo de UI **adiciona** Maestro.
+
+O flow roda contra um **build instalado** (development build, perfil de
+E2E ou release local, conforme o Profile), nunca contra Expo Go quando
+o app tem módulo nativo fora dele. O `impl` nativo **roda** o flow que
+escreveu e cola a saída; sem ela, review `CHANGES-REQUESTED`.
 
 ## Fase 7
 

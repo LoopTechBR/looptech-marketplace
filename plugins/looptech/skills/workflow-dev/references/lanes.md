@@ -19,9 +19,10 @@ Para cada sub-projeto tocado pela task:
 - Carrega a skill expert da stack resolvida.
 - Se a task tocar a camada de persistência/banco de dados, carrega **também** a skill de
   banco de dados agnóstica.
-- Para frontend, carrega a skill de **engenharia** (ex.: `expert-frontend-react`) **+** a
-  skill de **UX** resolvida por área (`ux_overrides`/`ux_default` → skill mobile-first ou
-  web-first; ambas se a task cruzar áreas — ver `project-profile.md`).
+- Para frontend, carrega a skill de **engenharia** (ex.: `expert-frontend-react`,
+  `expert-react-native`) **+** a skill de **UX** resolvida por área
+  (`ux_overrides`/`ux_default` → skill mobile-first, web-first ou app nativo; mais de uma
+  se a task cruzar áreas — ver `project-profile.md`).
 
 Todo template de subagente despachado a partir daqui referencia `subagent-handoff.md` e,
 para tarefas de dev/debug/investigação, também `autonomy-react-loop.md` — colando o

@@ -19,7 +19,7 @@ sirva qualquer repositório. Claude Code lê `CLAUDE.md`; Codex, Cursor e omp le
 
 ## O que é o plugin `looptech`
 
-Um único plugin, publicado neste marketplace, com **9 skills** expert + `init` e
+Um único plugin, publicado neste marketplace, com **11 skills** expert + `init` e
 **agentes nomeados** em `agents/` (mesmo nome da skill, spawnáveis no host):
 
 1. `looptech:workflow-dev` — o **orquestrador**. Lê o Project Profile, classifica a lane (S/M/L), resolve os experts e conduz
@@ -50,34 +50,48 @@ Um único plugin, publicado neste marketplace, com **9 skills** expert + `init` 
    `<script setup>`, composables testáveis, TypeScript estrito, testes com
    vitest + Vue Testing Library, E2E Playwright por `/goal` de UI, CSP e
    segurança de cliente.
-6. `looptech:expert-frontend-pwa` — eixo de **UX** orientado a mobile-first: layout
+6. `looptech:expert-react-native` — engenharia de app nativo iOS/Android com React
+   Native + Expo + TypeScript: dependência nativa via `expo install`, CNG + config
+   plugins, Expo Router com rotas finas e params validados, TypeScript estrito (Strict
+   TypeScript API do RN), listas virtualizadas e animação na UI thread, testes com
+   jest-expo + React Native Testing Library, E2E **Maestro** por `/goal` de UI em build
+   instalado, bundle tratado como público, token em armazenamento seguro, OTA só em
+   runtime compatível e nunca em produção sem OK humano.
+7. `looptech:expert-frontend-pwa` — eixo de **UX** orientado a mobile-first: layout
    mobile-first, alvos de toque ≥ 44px, densidade e ergonomia de polegar, performance
    percebida, comportamento offline-tolerante.
-7. `looptech:expert-frontend-web` — eixo de **UX** orientado a web-first/desktop:
+8. `looptech:expert-frontend-web` — eixo de **UX** orientado a web-first/desktop:
    layouts densos, hover e atalhos de teclado, tabelas/grades para telas grandes,
    fluxos de operador/admin.
-8. `looptech:expert-database` — disciplina de query (query consts, zero `SELECT *`,
+9. `looptech:expert-frontend-native` — eixo de **UX** de app nativo: convenções
+   HIG/Material, voltar do sistema, safe areas e telas de largura variável, alvos
+   44pt/48dp, gesto nunca como único caminho, teclado e autofill, VoiceOver/TalkBack e
+   Dynamic Type, permissões no momento de uso, estados offline.
+10. `looptech:expert-database` — disciplina de query (query consts, zero `SELECT *`,
    parametrização, `null.T`, injection tests) **+** fluxo de execução operacional
    (preflight de conexão → discovery live de tabelas/schemas/indexes → query sargável
    → execução), gate de produção e migrations por existência (não por version).
-9. `looptech:expert-security` — review de segurança e pentest **defensivo** do diff
+11. `looptech:expert-security` — review de segurança e pentest **defensivo** do diff
    (superfície, threat model, tabela de dano, scanners do repo, allowlist
    defensiva da biblioteca Anthropic Cybersecurity Skills se instalada).
    Readonly. Sem exploit, sem probe em produção, sem skill ofensiva.
 
 ### Os dois eixos do frontend
 
-`expert-frontend-react` e `expert-frontend-vue` cobrem **engenharia** (stack, arquitetura,
-testes) — carregue a da stack do sub-projeto. `expert-frontend-pwa` e
-`expert-frontend-web` cobrem **UX/UI/interação** — um eixo independente, por **área**
-do produto, não por sub-projeto. As duas skills de UX não repetem engenharia: elas
-assumem que a skill de engenharia já cobre arquitetura/TS/testes, e adicionam apenas a
-orientação de interação (mobile-first ou web-first).
+`expert-frontend-react`, `expert-frontend-vue` e `expert-react-native` cobrem
+**engenharia** (stack, arquitetura, testes) — carregue a da stack do sub-projeto.
+`expert-frontend-pwa`, `expert-frontend-web` e `expert-frontend-native` cobrem
+**UX/UI/interação** — um eixo independente, por **área** do produto, não por
+sub-projeto. As skills de UX não repetem engenharia: elas assumem que a skill de
+engenharia já cobre arquitetura/TS/testes, e adicionam apenas a orientação de interação
+(mobile-first, web-first ou app nativo).
 
 Elas **compõem**: uma tarefa de frontend carrega a skill de engenharia da stack +
 a skill de UX resolvida pela área tocada (via `ux_default`/`ux_overrides` no Project
 Profile — veja abaixo). Isso permite combinações como "React mobile-first", "Vue
-web-first", etc., sem duplicar a disciplina de engenharia.
+web-first", "React Native + UX nativo", etc., sem duplicar a disciplina de engenharia.
+App nativo usa o par `expert-react-native` + `expert-frontend-native`; `pwa`/`web` são
+disciplina de navegador e não se aplicam a ele.
 
 | Skill | Dispara quando... |
 |---|---|
@@ -86,8 +100,10 @@ web-first", etc., sem duplicar a disciplina de engenharia.
 | `looptech:expert-backend-python` | A tarefa toca um sub-projeto mapeado como stack Python no Project Profile (ou inferido por `pyproject.toml`/`requirements.txt`) |
 | `looptech:expert-frontend-react` | A tarefa toca um sub-projeto mapeado como stack React+TS no Project Profile |
 | `looptech:expert-frontend-vue` | A tarefa toca um sub-projeto mapeado como stack Vue+TS no Project Profile (ou inferido por `package.json` com `vue`) |
+| `looptech:expert-react-native` | A tarefa toca um sub-projeto mapeado como stack React Native/Expo no Project Profile (ou inferido por `package.json` com `expo`/`react-native`) |
 | `looptech:expert-frontend-pwa` | A área tocada resolve para UX mobile-first (`ux_default`/`ux_overrides` apontando `expert-frontend-pwa`) |
 | `looptech:expert-frontend-web` | A área tocada resolve para UX web-first (`ux_default`/`ux_overrides` apontando `expert-frontend-web`) |
+| `looptech:expert-frontend-native` | A área tocada resolve para UX de app nativo (`ux_default`/`ux_overrides` apontando `expert-frontend-native`) |
 | `looptech:expert-database` | A tarefa toca a camada de persistência/banco de dados de qualquer sub-projeto |
 | `looptech:expert-security` | Review de segurança / pentest defensivo de todo diff de código (agente `expert-security`) |
 
@@ -146,9 +162,9 @@ Reinicie o Cursor (Developer: Reload Window). Skills e commands (`/init`,
 nativamente. Depois de instalar, rode `/reload-plugins` ou reinicie a sessão —
 a instalação por si só não recarrega uma sessão já aberta.
 
-> ⚠️ **Passo extra obrigatório no omp, e só no omp:** os 10 agentes do plugin
+> ⚠️ **Passo extra obrigatório no omp, e só no omp:** os 12 agentes do plugin
 > (`plan`, `review`, `expert-security`, `expert-backend-*`, `expert-frontend-*`,
-> `expert-database`) declaram `model: inherit` no frontmatter. Em Claude Code,
+> `expert-react-native`, `expert-database`) declaram `model: inherit` no frontmatter. Em Claude Code,
 > Cursor e Codex isso significa "use o mesmo modelo da conversa principal" —
 > mas o omp **não** implementa essa convenção para subagentes customizados, e
 > tentar usar um desses agentes falha com `Error: No model selected` até você
@@ -207,6 +223,9 @@ subprojects:
   - path: admin-panel/
     stack: expert-frontend-react
     ux_default: expert-frontend-web          # painel admin = web-first / dark-first
+  - path: mobile-app/
+    stack: expert-react-native               # app nativo iOS/Android (Expo)
+    ux_default: expert-frontend-native       # UX nativa (HIG/Material)
   # fora do workflow (ad hoc): gateway, scripts, integrações internas
 vcs:       { base: develop, pr_target: develop, prefixes: [feature, fix, hotfix], hotfix_base: main }
 specs_dir: .specs/<feature>/
@@ -223,6 +242,13 @@ commands:
     lint:  "npm run lint"
     types: "npx tsc --noEmit"
     build: "npm run build"
+  expert-react-native:
+    test:   "npm run test"                  # jest-expo + React Native Testing Library
+    e2e:    "maestro test .maestro/"        # contra build instalado (dev build / perfil e2e)
+    lint:   "npx expo lint"
+    types:  "npx tsc --noEmit"
+    doctor: "npx expo-doctor && npx expo install --check"
+    build:  "npx expo export"               # ou prebuild / eas build, como o CI faz
 database:
   connections: { stage: my-project-stage, prod: my-project-prod }   # nomes do profile de conexão
   dialect: postgres
@@ -248,7 +274,8 @@ Notas sobre o Profile:
   `specs_dir` e (se houver DB) o bloco `database`.
 - Para um path ausente no Profile, `workflow-dev` infere a stack pelo manifesto
   (`go.mod` → `expert-backend-go`; `pyproject.toml`/`requirements.txt` → `expert-backend-python`;
-  `package.json` com `react` → `expert-frontend-react`; com `vue` → `expert-frontend-vue`) e
+  `package.json` com `expo`/`react-native` → `expert-react-native` (checado antes de
+  `react`); com `react` → `expert-frontend-react`; com `vue` → `expert-frontend-vue`) e
   avisa que inferiu — o Profile é sempre a fonte autoritativa quando presente.
 - Regras de **segurança do produto** (locks nomeados, gating de endpoints sensíveis,
   CORS/gateway, rate-limit, auth de storage) continuam no Project Profile do projeto —
@@ -285,13 +312,13 @@ plugins/
 ```
 
 Versões dos manifests de cada plugin precisam andar juntas — atualmente
-`looptech` 0.8.0, `memory-graph` 0.3.3 (declaradas em cada `plugin.json` e nos
+`looptech` 0.9.0, `memory-graph` 0.3.3 (declaradas em cada `plugin.json` e nos
 catálogos de cada host).
 
 ## Extensibilidade
 
 O naming por stack (`expert-backend-go`, `expert-backend-python`, `expert-frontend-react`,
-`expert-frontend-vue`, ...) já deixa o caminho aberto para novas skills expert conforme
+`expert-frontend-vue`, `expert-react-native`, ...) já deixa o caminho aberto para novas skills expert conforme
 surgir necessidade real em algum projeto consumidor — por exemplo `expert-backend-node` ou
 `expert-database-<outro dialeto>`. Essas skills são criadas quando um projeto real exigir,
 seguindo o mesmo padrão: processo e disciplina transferível no plugin, fatos concretos no

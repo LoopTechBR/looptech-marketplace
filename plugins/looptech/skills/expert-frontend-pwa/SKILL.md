@@ -22,6 +22,10 @@ Carregue esta skill quando o `workflow-dev` resolver, via Project Profile
 (`ux_default`/`ux_overrides`), que a área de frontend tocada é mobile-first — tipicamente o
 app principal voltado ao usuário final em um dispositivo móvel.
 
+App nativo (React Native/Expo) **não** é esta skill: o eixo de UX dele é
+`expert-frontend-native` — aqui a disciplina é de navegador (hover, `inputmode`, service
+worker).
+
 ---
 
 ## 1. Mobile-first por padrão

@@ -62,14 +62,16 @@ still spawn the name — the Profile ID is the override).
 | Impl Python | `expert-backend-python` | `code` | same |
 | Impl React | `expert-frontend-react` | `code` | same |
 | Impl Vue | `expert-frontend-vue` | `code` | same |
-| UX mobile-first | `expert-frontend-pwa` | `code` | same (serialize writes with engineering) |
+| Impl React Native / Expo | `expert-react-native` | `code` | same |
+| UX mobile-first (web/PWA) | `expert-frontend-pwa` | `code` | same (serialize writes with engineering) |
 | UX web-first | `expert-frontend-web` | `code` | same |
+| UX app nativo | `expert-frontend-native` | `code` | same (serialize writes with engineering) |
 | Persistência | `expert-database` | `code` | same; prod gated |
 | Review de correção | `review` | `critique` | Read, Grep, Glob, Bash (readonly) |
 | Review de segurança / pentest defensivo | `expert-security` | `security` | Read, Grep, Glob, Bash (readonly; scanners only) |
 
 Frontend impl loads the UX agent **into the same handoff** when the area
-resolves to pwa/web (one writer). Only spawn a second UX agent if the task is
+resolves to pwa/web/native (one writer). Only spawn a second UX agent if the task is
 UX-only.
 
 The orchestrator never changes its own model mid-task.

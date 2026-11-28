@@ -1,6 +1,6 @@
 ---
 name: workflow-dev
-description: Use ao iniciar QUALQUER tarefa de desenvolvimento (feature, bugfix, hotfix, refactor) em um projeto que declara um Project Profile no CLAUDE.md ou AGENTS.md. Orquestra o ciclo completo — discover → dual brainstorm → /goals → spec+plan → env → /plan por task → impl async multi-agente → review → expert-security → testes (unit+e2e/Playwright) → PR. Spawna agentes nomeados (plan, expert-backend-go/python, expert-frontend-react/vue/pwa/web, expert-database, review, expert-security) com a classe de modelo do Profile (reasoning/code/critique/security), nunca slug de marca. NÃO use para projetos sem Project Profile.
+description: Use ao iniciar QUALQUER tarefa de desenvolvimento (feature, bugfix, hotfix, refactor) em um projeto que declara um Project Profile no CLAUDE.md ou AGENTS.md. Orquestra o ciclo completo — discover → dual brainstorm → /goals → spec+plan → env → /plan por task → impl async multi-agente → review → expert-security → testes (unit+e2e Playwright/Maestro) → PR. Spawna agentes nomeados (plan, expert-backend-go/python, expert-frontend-react/vue/pwa/web/native, expert-react-native, expert-database, review, expert-security) com a classe de modelo do Profile (reasoning/code/critique/security), nunca slug de marca. NÃO use para projetos sem Project Profile.
 ---
 
 # Workflow Dev — Orquestrador Agnóstico de Desenvolvimento
@@ -216,8 +216,10 @@ Spawne o **agente nomeado**. Cole 5–15 linhas da skill; ele lê o
 | `expert-backend-python` | `expert-backend-python` | `code` |
 | `expert-frontend-react` | `expert-frontend-react` | `code` |
 | `expert-frontend-vue` | `expert-frontend-vue` | `code` |
+| `expert-react-native` | `expert-react-native` | `code` |
 | UX mobile-first | composto no handoff, ou `expert-frontend-pwa` se só UX | `code` |
 | UX web-first | idem `expert-frontend-web` | `code` |
+| UX app nativo | idem `expert-frontend-native` | `code` |
 | persistência | também `expert-database` | `code` |
 | correção | `review` | `critique` |
 | segurança | `expert-security` | `security` |
@@ -243,7 +245,7 @@ MANDATO: orquestrador não implementa (>100 chars)
 Env             → coord · paralelo à 3
 6. Impl         → ondas tasks[] · cada impl começa com /plan
                 → review + expert-security no diff · APPROVE+SECURE
-7. Testes       → coord · unit + e2e/Playwright · todo /goal com evidência
+7. Testes       → coord · unit + e2e (Playwright web · Maestro nativo) · todo /goal com evidência
 8. PR           → coord · lista G1…Gn
 ```
 
@@ -265,7 +267,8 @@ Env             → coord · paralelo à 3
 - **Uma task por vez** com `async: true` na lista
 - `impl` que edita sem emitir `## /plan`
 - Commit sem `APPROVE` + `SECURE`, ou `SECURE` sem evidência
-- Frontend novo sem spec Playwright; API nova sem matriz unitária
+- Frontend novo sem spec Playwright; tela nativa nova sem flow Maestro;
+  API nova sem matriz unitária
 - `/goal` fechado com `skip` no teste que era a `evidence`
 - Pedir exploit / PoC / probe em prod ao `expert-security`
 - Carregar skill ofensiva da biblioteca de cybersecurity

@@ -1,7 +1,7 @@
 {
   "name": "looptech",
-  "version": "0.8.0",
-  "description": "Agnostic dev workflow orchestrator + named expert agents (go/python/react/vue/pwa/web/database/security) + guided init.",
+  "version": "0.9.0",
+  "description": "Agnostic dev workflow orchestrator + named expert agents (go/python/react/vue/react-native/pwa/web/native/database/security) + guided init.",
   "author": {
     "name": "LoopTech",
     "email": "contato@loopmed.com.br",
@@ -19,6 +19,9 @@
     "database",
     "react",
     "vue",
+    "react-native",
+    "expo",
+    "mobile",
     "go",
     "python",
     "fastapi",
