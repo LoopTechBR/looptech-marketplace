@@ -6,6 +6,7 @@ writes them.
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import re
 from pathlib import Path
@@ -76,14 +77,41 @@ def parse_file(path: Path) -> MemoryDoc | None:
     )
 
 
-def scan_dir(directory: str) -> list[MemoryDoc]:
-    """Parse every `.md` file in `directory` (non-recursive) into MemoryDocs.
+# Folders never scanned: Obsidian internals (`.obsidian`, `.trash`) are hidden,
+# and `Templates` holds note skeletons, not memories.
+SKIP_DIR_NAMES = frozenset({"Templates"})
 
-    Files without frontmatter (e.g. an index like MEMORY.md) are skipped.
+
+def _is_skipped(rel: Path) -> bool:
+    return any(
+        part.startswith(".") or part in SKIP_DIR_NAMES for part in rel.parts[:-1]
+    )
+
+
+def scan_dir(directory: str) -> list[MemoryDoc]:
+    """Parse every `.md` file under `directory` (recursive) into MemoryDocs.
+
+    Vaults organise notes in subfolders, so the scan descends into them.
+    Hidden folders and `Templates` folders are skipped. Files without
+    frontmatter (e.g. an index like MEMORY.md) are skipped.
+
+    Notes take their name from frontmatter or, failing that, the file stem.
+    The same stem can appear in two folders; the first one (in sorted order)
+    keeps the plain name and later ones are named by their vault-relative
+    path without `.md`, so no note silently overwrites another in the index.
     """
+    root = Path(directory)
     docs: list[MemoryDoc] = []
-    for md_path in sorted(Path(directory).glob("*.md")):
+    seen: set[str] = set()
+    for md_path in sorted(root.rglob("*.md")):
+        rel = md_path.relative_to(root)
+        if _is_skipped(rel):
+            continue
         doc = parse_file(md_path)
-        if doc is not None:
-            docs.append(doc)
+        if doc is None:
+            continue
+        if doc.name in seen:
+            doc = dataclasses.replace(doc, name=rel.with_suffix("").as_posix())
+        seen.add(doc.name)
+        docs.append(doc)
     return docs

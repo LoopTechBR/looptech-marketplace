@@ -54,7 +54,7 @@ oferecer `memory-graph:memory-vault-setup`. Nunca invente um nome de vault.
 ## Fase 1 — RECALL (antes de qualquer implementação)
 
 ```bash
-obsidian vault="<V>" read file="LEIA PRIMEIRO — Protocolo de Memória"   # 1x por sessão
+obsidian vault="<V>" read file="LEIA PRIMEIRO - Protocolo de Memória"   # 1x por sessão
 obsidian vault="<V>" search:context query="<tema>" limit=10
 obsidian vault="<V>" read file="<MOC da área>"
 obsidian vault="<V>" backlinks file="<nota relevante>"

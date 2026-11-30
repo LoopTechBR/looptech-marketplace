@@ -71,7 +71,7 @@ registrado) e confirme com `obsidian vaults` antes de seguir.
 Então crie a estrutura — **sempre via CLI**, validando cada gravação:
 
 ```
-00-Sistema/     LEIA PRIMEIRO — Protocolo de Memória · Taxonomia e Convenções
+00-Sistema/     LEIA PRIMEIRO - Protocolo de Memória · Taxonomia e Convenções
                 Receitas do Obsidian CLI · Inbox · Templates/
 10-Mapas/       MOC — Índice Geral + um MOC por produto
 20-Projetos/    uma pasta por produto confirmado
