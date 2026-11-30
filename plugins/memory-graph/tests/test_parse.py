@@ -77,3 +77,37 @@ def test_scan_dir_skips_index_and_parses_memories(tmp_path: Path):
     docs = scan_dir(str(tmp_path))
     names = sorted(d.name for d in docs)
     assert names == ["a", "b"]
+
+
+def _memory_without_name(body: str) -> str:
+    return f"---\ndescription: D\nmetadata:\n  type: project\n---\n{body}\n"
+
+
+def test_scan_dir_descends_into_subfolders_and_skips_templates_and_hidden(tmp_path: Path):
+    deep = tmp_path / "20-Projetos" / "LoopPag"
+    deep.mkdir(parents=True)
+    (deep / "deep.md").write_text(_memory_without_name("deep body"), encoding="utf-8")
+
+    templates = tmp_path / "00-Sistema" / "Templates"
+    templates.mkdir(parents=True)
+    (templates / "T - Projeto.md").write_text(_memory_without_name("tpl"), encoding="utf-8")
+
+    hidden = tmp_path / ".obsidian"
+    hidden.mkdir()
+    (hidden / "internal.md").write_text(_memory_without_name("internal"), encoding="utf-8")
+
+    docs = scan_dir(str(tmp_path))
+    assert [d.name for d in docs] == ["deep"]
+
+
+def test_scan_dir_keeps_duplicate_stems_from_different_folders(tmp_path: Path):
+    for folder in ("p1", "p2"):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "Fechamento - Julho 2026.md").write_text(
+            _memory_without_name(f"body of {folder}"), encoding="utf-8"
+        )
+
+    docs = scan_dir(str(tmp_path))
+    names = sorted(d.name for d in docs)
+    assert names == ["Fechamento - Julho 2026", "p2/Fechamento - Julho 2026"]
+    assert len({d.path for d in docs}) == 2

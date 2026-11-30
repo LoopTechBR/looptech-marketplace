@@ -312,7 +312,7 @@ plugins/
 ```
 
 Versões dos manifests de cada plugin precisam andar juntas — atualmente
-`looptech` 0.9.0, `memory-graph` 0.3.3 (declaradas em cada `plugin.json` e nos
+`looptech` 0.9.0, `memory-graph` 0.3.4 (declaradas em cada `plugin.json` e nos
 catálogos de cada host).
 
 ## Extensibilidade
