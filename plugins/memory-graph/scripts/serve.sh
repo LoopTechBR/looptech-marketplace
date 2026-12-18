@@ -23,6 +23,7 @@ plugin_root() {
   for cand in \
     "$HOME"/.omp/plugins/cache/plugins/*memory-graph*/ \
     "$HOME"/.cursor/plugins/cache/*/memory-graph/*/ \
+    "$HOME"/.claude/plugins/cache/*/memory-graph/*/ \
     "$HOME"/.claude/plugins/cache/*/*/memory-graph/ \
     "$HOME"/.claude/plugins/cache/*/*/plugins/memory-graph/
   do
